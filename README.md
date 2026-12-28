@@ -15,7 +15,7 @@ I study electronics and communication engineering and spend much of my free time
 | Work | Open the folders for electronics, drawing, design, crochet and embroidery. Swipe through the collection or use the arrow keys. |
 | Music | Pick an original tape or pair a Classics cassette with a local audio file. Playback continues as you browse. |
 | Arcade | Play Orbit Break, catch Pip or draw a sprite in Pixel Studio and save a PNG. |
-| Contact | Type a letter and watch the paper rise. **Open email** opens a draft in your email app. You send it there. |
+| Contact | Type a letter and watch the paper rise. **Send** submits your message directly to Sujay via FormSubmit. |
 
 ![The vintage typewriter, metal carriage and animated hands](docs/typewriter.jpg)
 
@@ -50,7 +50,7 @@ For an editable, self-contained HTML copy, run `npm run portable` and open `dist
 | `content.js`, `about.js`, `gallery.js`, `editor.js` | Profile, work folders, project ideas and local editing |
 | `room.js`, `desk.js`, `solid.js`, `lighting.js` | Three.js scene, pointer picking, collision checks and lighting |
 | `deck.js`, `model.js`, `arcade.js`, `pip.js` | Cassette player, games and pixel tools |
-| `press.js`, `carriage.js`, `hands.js`, `fun.js` | CV camera, paper feed, background loop and email draft |
+| `press.js`, `carriage.js`, `hands.js`, `fun.js` | CV camera, paper feed, background loop and email delivery |
 | `studio/` | Blender source scenes, textures and modelling scripts. Start with `Solstice.blend` and `player.blend`. |
 | `public/` | Runtime geometry, images, CV, media and license notices |
 
@@ -69,4 +69,4 @@ The collision test simulates 1,500 drag paths. Browser checks cover moving the m
 
 ## Media and privacy
 
-The CV is a public download. Personal artwork, photos, videos and audio retain their respective owners’ rights. Font and Three.js notices live in [public/licenses](public/licenses/). The Classics labels do not include commercial recordings. Audio selected from a visitor’s device stays local. The contact form uses `mailto:` and has no server-side delivery service.
+The CV is a public download. Personal artwork, photos, videos and audio retain their respective owners’ rights. Font and Three.js notices live in [public/licenses](public/licenses/). The Classics labels do not include commercial recordings. Audio selected from a visitor’s device stays local. The contact form sends the visitor’s email and message to [FormSubmit](https://formsubmit.co/documentation). The visitor's address becomes Reply-To. FormSubmit sends the notification and retains submissions for 30 days. A new recipient or site domain may require a one-time **Activate Form** confirmation. Test delivery before sharing a new deployment. No email credentials are stored in this project.

@@ -8,7 +8,7 @@
     "portable": "vite build && node bundle.mjs --portable",
     "preview": "vite preview",
     "test": "node collision-test.mjs",
-    "test:browser": "node desk-check.mjs && node paper-check.mjs"
+    "test:browser": "node desk-check.mjs && node paper-check.mjs && node contact-check.mjs"
   },
   "type": "module",
   "private": true,

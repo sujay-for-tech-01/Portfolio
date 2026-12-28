@@ -164,3 +164,12 @@
 @media(max-height:660px) and (min-width:641px){
  #contact .machine{--size:min(94vw,620px)}
 }
+
+#contact .machine .status{
+ margin-top:11px;font-size:clamp(13px,1.5vw,16px);line-height:1.1;
+}
+#contact .machine .status:empty{display:block}
+#contact .machine .status:empty:after{content:'Delivery via FormSubmit';opacity:.72}
+#contact .machine .sendRow .deliver:disabled{opacity:.84;cursor:wait;translate:0 .45cqw}
+#contact .machine[aria-busy] .keys{pointer-events:none}
+@media (min-width:641px){#contact{padding-bottom:max(96px,10svh)}}

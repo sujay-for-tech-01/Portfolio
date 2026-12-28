@@ -7,7 +7,8 @@ import { data } from './content.js'
 import { setupPress, typewriter } from './press.js'
 nightShift($('#arcade'))
 $('#contact').innerHTML = `<video muted playsinline disablepictureinpicture loop preload="none" class="reaching" aria-hidden="true" poster="/gesture.webp" src="/reach.mp4"></video>
-<form class="machine">
+<form class="machine" method="post">
+<input type="text" autocomplete="off" name="_honey" hidden tabindex="-1">
 ${platen}
 <div class="stationery">
 <div class="destination"><span>To</span><a class="address"></a></div>
@@ -17,8 +18,8 @@ ${platen}
 <div class="track"><i></i></div></div>
 ${basket}
 <div class="keybed">${caps}
-<div class="sendRow"><button type="button" class="back" data-go="home">↑ Back to desk</button><button type="submit" class="deliver">Open email <span>↗</span></button></div>
-</div><div class="status" role="status"></div></form>`
+<div class="sendRow"><button type="button" class="back" data-go="home">↑ Back to desk</button><button type="submit" class="deliver">Send <span aria-hidden="true">↗</span></button></div>
+</div><div class="status" role="status" aria-live="polite" aria-atomic="true"></div></form>`
 const form=$('.machine'),field=form.elements.message,status=$('.machine .status')
 correspondence($('.reaching'),reduced)
 typewriter(field)
@@ -31,7 +32,7 @@ const capsRow=form.querySelector('.keys')
 capsRow.addEventListener('pointerdown',e=>e.preventDefault())
 capsRow.addEventListener('click',e=>{
  const key=e.target.closest('button')
- if(!key)return
+ if(!key||field.readOnly)return
  field.focus({preventScroll:true})
  if(field.value.length-field.selectionEnd+field.selectionStart>=field.maxLength)return
  const letter=key.textContent.toLowerCase()
@@ -42,6 +43,7 @@ keySounds(form)
 form.addEventListener('input',()=>{status.textContent=''})
 export function updateMail(){
  setupPress()
+ form.action='https://formsubmit.co/ajax/'+data.email
  $('.address').textContent=data.email
  $('.address').href='mailto:'+data.email
 }
@@ -53,10 +55,45 @@ export function download(file, name) {
   setTimeout(() => URL.revokeObjectURL(link.href), 5000)
 }
 
-form.onsubmit=e=>{
+const deliver=form.querySelector('.deliver')
+const sender=form.elements.email
+const caption=deliver.firstChild
+form.onsubmit=async e=>{
  e.preventDefault()
+ if(deliver.disabled||form.elements._honey.value)return
  if(!field.value.trim()){status.textContent='Write a message first.';field.focus();return}
- const note=field.value.trim()+'\n\nFrom '+form.elements.email.value.trim()
- location.href='mailto:'+data.email+'?subject=Portfolio&body='+encodeURIComponent(note)
- status.textContent='Finish sending in your email app.'
+ if(!data.email){status.textContent='Contact is unavailable.';return}
+ const body=new URLSearchParams({
+  email:sender.value.trim(),
+  message:field.value.trim(),
+  _subject:'Sujay Paul • Portfolio message',
+  _honey:''
+ })
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),75000)
+ deliver.disabled=sender.readOnly=field.readOnly=true
+ caption.nodeValue='Sending… '
+ form.setAttribute('aria-busy','true')
+ status.textContent=''
+ try{
+  const response=await fetch(form.action,{
+   method:'POST',body,headers:{Accept:'application/json'},
+   credentials:'omit',signal:controller.signal
+  })
+  const result=await response.json()
+  if(!response.ok||!['true',true].includes(result?.success)){
+   status.textContent=/activat/i.test(result?.message||'')?'Email setup pending. Draft kept.':'Not sent. Please try again.'
+   return
+  }
+  form.reset()
+  field.dispatchEvent(new Event('input'))
+  status.textContent='Message sent. Thank you!'
+ }catch{
+  status.textContent='Send unconfirmed. Draft kept.'
+ }finally{
+  clearTimeout(timer)
+  deliver.disabled=sender.readOnly=field.readOnly=false
+  caption.nodeValue='Send '
+  form.removeAttribute('aria-busy')
+ }
 }
