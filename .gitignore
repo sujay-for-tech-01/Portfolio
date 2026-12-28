@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.renders/
+*.blend[0-9]*
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store
+*.log

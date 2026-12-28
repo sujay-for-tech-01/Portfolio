@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#e8deca" />
+    <title>Sujay Paul • Electronics, Art & Design</title>
+    <meta
+      name="description"
+      content="Sujay Paul’s interactive portfolio of electronics, drawing, digital design and needlework."
+    />
+    <link rel="icon" href="/heart.svg" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      html{background:#efe6d2}
+      #loadingTape{display:grid;place-content:center;text-align:center;position:fixed;inset:0;z-index:200;background:#efe6d2;color:#361c16;font:bold 15px monospace;letter-spacing:2px}
+      #loadingTape{background:#252619;color:#c6f38b}
+      #loadingTape:before{content:'';height:3px;background:currentColor;box-shadow:0 0 15px currentColor;margin-bottom:12px;animation:read .74s alternate infinite}
+      @keyframes read{from{transform:scaleX(.08)}}
+    </style>
+    <script id="seed" type="application/json">
+      {}
+    </script>
+    <link rel="stylesheet" href="/night.css" />
+    <link rel="stylesheet" href="/sun.css" />
+    <link rel="stylesheet" href="/grove.css" />
+    <link rel="stylesheet" href="/forge.css" />
+    <link rel="stylesheet" href="/press.css" />
+    <link rel="stylesheet" href="/correspondence.css" />
+    <link rel="preload" href="/room.bin" as="fetch" crossorigin>
+  </head>
+  <body>
+    <div id="loadingTape">SUJAY PAUL</div>
+    <section id="broken" hidden>
+      <div class="lost">
+        <div class="bsod"><b>SP–OS</b><p id="fault">404 / PAGE NOT FOUND</p>
+        <svg viewBox="0 0 12 7" width="41%" fill="currentColor"><path d="M2 0H4V2H2ZM8 0H10V2H8ZM0 7V6H2V5H4V4H8V5H10V6H12V7H10V6H8V5H4V6H2V7Z"/></svg></div>
+        <span>SUJAY 98</span><i aria-hidden="true"></i>
+      </div>
+      <a id="recover" href="/">← Back to the desk</a>
+    </section>
+    <style>
+    #broken:not([hidden]){position:fixed;inset:0;background:repeating-linear-gradient(#18171a 0 1px,#101015 2px 4px);color:white;display:grid;place-content:center;gap:min(25vw,19vh,146px);z-index:300;font:16px monospace}
+    .lost{width:min(76vw,64vh,530px);padding:5% 5% 2%;position:relative;border-radius:3%;background:linear-gradient(150deg,#fae7ca,#978478);box-shadow:11px -6px #645349,25px -10px #493a35,0 22px 0 -5px #b9ac9e;color:#473a34;transform:perspective(1160px) rotateY(-8deg)}
+    .lost span{display:block;line-height:2;text-align:center;font-size:min(3vw,2vh)}
+    .lost span:before,.lost span:after{content:"";position:absolute;left:6%;bottom:3.6%;width:22%;height:4.5%;background:repeating-linear-gradient(90deg,#624632 0px 2px,#c4ab8f 2px 5px)}
+    .lost span:after{left:auto;right:7%;bottom:4.5%;width:2%;height:auto;aspect-ratio:1;border-radius:50%;background:#cbff75;box-shadow:0 0 7px #91ff18}
+    .lost:before{content:"";position:absolute;top:104%;height:18%;left:-3%;width:106%;border-radius:5px;background:linear-gradient(#130b11,#130b11) 91% 43% / 36% 19% no-repeat,repeating-linear-gradient(90deg,#221418 0 2px,transparent 2px 5px) 8% center/31% 69% no-repeat,linear-gradient(107deg,#d2bfa6,#a4917d);box-shadow:18px -3px #493729,inset 0 2px #eddec9}
+    .lost i{position:absolute;left:-6%;width:76%;height:12%;top:122%;border:3px solid #c3b5a5;border-radius:3px;background:repeating-linear-gradient(#493a36 0 1px,transparent 1px 24%),repeating-linear-gradient(90deg,#9e9084 0 1px,#e6d4c4 1px 5%);transform:skewX(-32deg);box-shadow:3px 4px #7a5e49}
+    .bsod{color:#fff4de;position:relative;aspect-ratio:1.38;border:8px solid #242025;border-radius:6%;background:repeating-linear-gradient(#2359cb80 0 1px,transparent 2px 3px),radial-gradient(#4285f4,#1642b1);box-shadow:inset 0 0 20px #081e60,0 0 0 4px #847269;padding:6%;font:clamp(12px,2.1vh,20px) monospace}
+    .bsod svg{position:absolute;bottom:8%;right:8%}#recover{color:#ffdeaf;justify-self:center;padding:10px}
+    </style>
+    <script>
+      window.noSignal=function(kind){
+        document.getElementById('loadingTape')?.remove()
+        const main=document.querySelector('main')
+        if(main)main.inert=true
+        document.documentElement.classList.add('choosing')
+        document.querySelectorAll('dialog[open]').forEach(function(d){d.close()})
+        document.getElementById('broken').hidden=false
+        document.getElementById('fault').textContent=kind==='404'?'404 / PAGE NOT FOUND':'LOAD ERROR / NO SIGNAL'
+        var a=document.getElementById('recover')
+        if(kind!=='404'){a.href=location.href;a.textContent='↻ Retry loading'}
+        a.focus()
+      }
+      window.addEventListener('load',function(){
+        if(!window.started||Array.from(document.querySelectorAll('link[rel=stylesheet]')).some(function(el){return !el.sheet}))noSignal('LOAD')
+      })
+      window.addEventListener('error',function(e){
+        if(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'&&e.target.rel==='stylesheet'||(!window.started&&e instanceof ErrorEvent))noSignal('LOAD')
+      },true)
+    </script>
+    <div id="miniPlayer"><button class="tape-label" data-go="music" aria-label="Open cassette player"></button><button id="pMini" aria-label="Play music"></button></div>
+    <main>
+      <section id="home">
+        <div class="stage">
+          <div class="world">
+            <picture><source media="(min-aspect-ratio:16/9) and (max-aspect-ratio:181/100)" srcset="/solstice.webp"><img id="roomPhoto" alt="Sujay’s 3D studio in golden sunlight" src="/bay.webp" fetchpriority="high"></picture>
+            <time id="clockTiles"></time>
+            <canvas id="roomDepth" aria-label="Sujay’s 3D workbench. Drag objects to arrange them. Pull the brass chain to switch the lamp."></canvas>
+            <button id="lamp" class="hot" aria-label="Pull the lamp chain" aria-pressed="false"></button>
+            <button id="wake" class="hot" aria-label="Enter using the keyboard" data-go="about"></button>
+            <button id="alarm" class="hot" aria-label="Check local time"><time></time></button>
+            <button id="deskTapes" class="hot" aria-label="Choose a cassette" data-go="music"></button>
+            <output id="tooltip" hidden></output>
+            <div class="glass">
+              <div class="boot">
+                <svg class="signal" aria-hidden="true" viewBox="0 0 96 28" fill="currentColor"><path d="M18 22v-5h2v-5h3V9h4V6h6V4h10v2h5v3h4v3h3v3h3v-3h4V9h4V7h8v2h5v3h3v5h2v5Z"/><path d="M12 24h76v2H12zM3 19h9v2H3zM5 14h9v2H5zM8 9h9v2H8z"/></svg>
+                <h1>PORTFOLIO</h1>
+                <p><i></i> Sujay Paul <i></i></p>
+                <button class="enter" data-go="about"><span>▶ PRESS START</span><small>or scroll to enter</small></button>
+              </div>
+            </div>
+          </div>
+          <div id="roomTools"><button id="curtain" title="Close curtains" aria-label="Close curtains" aria-pressed="false"><svg width="24" height="21" viewBox="0 0 24 21" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 2h22M3 3v16h5l-2-9c3-2 4-5 4-7M21 3v16h-5l2-9c-3-2-4-5-4-7M3 10h3m12 0h3M8 19h8"/></svg></button><button id="restore" hidden>↺ Reset desk</button><button id="leftDesk" aria-label="Look left">←</button><button id="closer" aria-pressed="true">− Full desk</button><button id="rightDesk" aria-label="Look right">→</button></div>
+          <div class="profile" id="about" inert></div>
+        </div>
+      </section>
+      <section id="work"></section>
+    <section id="music" aria-labelledby="pick">
+      <div class="listening">
+        <header>
+          <div class="brand"><i class="miniTape"></i></div>
+          <button id="bypass" data-go="home">Back to desk <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="display:inline;vertical-align:middle"><path d="M3 13L13 3M4 3H13V12" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></button>
+        </header>
+        <div class="record-shop">
+          <div id="turntable">
+            <div class="shade"></div>
+            <img src="/player.webp" alt="A wooden portable cassette deck with a rainbow-striped C-90 tape">
+            <canvas aria-label="3D cassette player. Drag or use the arrow keys to rotate. Tap the tape to play." tabindex="0"></canvas>
+            <button class="spinHint" title="Reset view">
+              <svg viewBox="0 0 86 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6Q-5 30 45 28T81 5M69 4L81 5L82 16"/></svg>
+              Drag to spin
+            </button>
+          </div>
+          <div class="selection">
+            <div class="cue"><span>03 / MUSIC</span> <div></div> </div>
+            <h2 id="pick">Pick a tape<span>.</span></h2>
+            <div class="rackTabs"><button id="studioTab">Originals</button><button id="classicTab">Classics</button><button id="viewToggle" aria-pressed="false">Stack view</button></div>
+            <p id="songNote"></p>
+            <div class="rack"></div><div class="caption"></div>
+            <div class="transport">
+              <button id="pPrev" aria-label="Previous tape"><svg viewBox="0 0 20 20"><path d="M2 4H5V16H2ZM17 4L6 10L17 16Z"/></svg></button>
+              <button id="pToggle" aria-label="Play music"></button>
+              <button id="pNext" aria-label="Next tape"><svg viewBox="0 0 20 20"><path d="M18 4H15V16H18ZM3 4L14 10L3 16Z"/></svg></button>
+              <span id="now" role="status">Ready to play</span><time id="counter">0:00</time>
+              <input id="level" aria-label="Music volume" type="range" min="0" max="1" step=".01" value=".45">
+            </div>
+            <div class="deck-buttons">
+              <button id="deskGo" data-go="arcade"><span>Arcade</span><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12H21M13 4L21 12L13 20"/></svg></button>
+              <input id="fileTape" type="file" accept="audio/*" hidden>
+              <button id="own" title="Play an audio file on this device">+ My audio</button>
+            </div>
+            <div id="tapeError" role="alert"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+      <section id="arcade">
+        <div class="gameintro">
+          <div class="label">04 / ARCADE</div>
+          <h2>Pixel break<span>.</span></h2>
+          <div class="modes">
+            <button aria-pressed="true">Orbit Break</button><button aria-pressed="false">Pixel Studio</button>
+          </div>
+          <p id="instructions">
+            Break the blocks and keep the ball in play. Drag or use ← →. Catch the gold drops for a wider paddle.
+          </p>
+        </div>
+        <div class="console">
+          <div class="play">
+            <canvas id="game" width="320" height="270" tabindex="0" aria-label="Orbit Break game"></canvas>
+            <div class="dialog">
+              <div id="result">ORBIT BREAK</div>
+              <button class="action" id="play">PLAY GAME</button>
+            </div>
+            <div class="score"><span id="points">0000</span><span id="timer">♥♥♥ 1/3</span></div>
+            <button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M3 2H7V14H3ZM10 2H14V14H10Z"/></svg></button>
+          </div>
+          <div class="studio" hidden>
+            <div class="pad">
+              <canvas
+                id="draw"
+                width="16"
+                height="16"
+                tabindex="0"
+                aria-label="Pixel drawing pad. Arrow keys move, space draws."
+              ></canvas
+              ><i></i>
+            </div>
+            <div id="palette"></div>
+            <div class="commands">
+              <button id="undo">Undo</button><button id="clear">Clear</button
+              ><button id="save">Save ↓</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact"></section>
+    </main>
+    <button id="bot" aria-label="Pip. Click to customise, drag or use arrow keys to move" title="Drag to move • Click to play"></button>
+    <nav id="bar" aria-label="Taskbar">
+      <div class="tabs"></div>
+      <div class="tray">
+        <button class="sound" aria-pressed="true" aria-label="Sound effects"></button
+        ><time class="clock"></time>
+      </div>
+    </nav>
+    <div id="startMenu" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
