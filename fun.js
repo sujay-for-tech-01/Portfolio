@@ -70,7 +70,8 @@ form.onsubmit=async e=>{
   _honey:''
  })
  const controller=new AbortController()
- const timer=setTimeout(()=>controller.abort(),75000)
+ const timer=setTimeout(()=>controller.abort(),120000)
+ const slowNotice=setTimeout(()=>{status.textContent='Still sending. Keep this tab open.'},8000)
  deliver.disabled=sender.readOnly=field.readOnly=true
  caption.nodeValue='Sending… '
  form.setAttribute('aria-busy','true')
@@ -91,6 +92,7 @@ form.onsubmit=async e=>{
  }catch{
   status.textContent='Send unconfirmed. Draft kept.'
  }finally{
+  clearTimeout(slowNotice)
   clearTimeout(timer)
   deliver.disabled=sender.readOnly=field.readOnly=false
   caption.nodeValue='Send '
