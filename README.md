@@ -1,6 +1,6 @@
 # Sujay Paul · Portfolio
 
-[Explore the portfolio](https://sujay-paul-retro.poeticdingo64.chatgpt.site/) · [Email Sujay](mailto:sujaypaul.builds@gmail.com)
+[Explore the portfolio](https://sujaypaul-builds.onrender.com/) · [Email Sujay](mailto:sujaypaul.builds@gmail.com)
 
 I study electronics and communication engineering and spend much of my free time drawing, building circuits and making things by hand. This is my workbench on the web. Pull the lamp chain, rearrange the desk or press **Start** on the monitor to see what I make.
 
