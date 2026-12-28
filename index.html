@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="/forge.css" />
     <link rel="stylesheet" href="/press.css" />
     <link rel="stylesheet" href="/correspondence.css" />
+    <link rel="stylesheet" href="/daylight.css" />
     <link rel="preload" href="/room.bin" as="fetch" crossorigin>
   </head>
   <body>
@@ -184,6 +185,19 @@
     <nav id="bar" aria-label="Taskbar">
       <div class="tabs"></div>
       <div class="tray">
+        <button id="themeToggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">
+            <g class="sun">
+              <path fill="currentColor" d="M9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM3 3h2v2H3zM15 3h2v2h-2zM3 15h2v2H3zM15 15h2v2h-2z"/>
+              <path fill="#ffb548" stroke="#9d451a" d="M7.5 5.5h5v2h2v5h-2v2h-5v-2h-2v-5h2z"/>
+            </g>
+            <g class="moon">
+              <path fill="#ffe4a0" d="M7 1h4v2H9v7h2v2h2v1h5v2h-2v2h-3v2H7v-2H4v-2H2V6h2V3h3z"/>
+              <path fill="#d4f4ff" d="M15 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/>
+            </g>
+          </svg>
+          <span>Light</span>
+        </button>
         <button class="sound" aria-pressed="true" aria-label="Sound effects"></button
         ><time class="clock"></time>
       </div>

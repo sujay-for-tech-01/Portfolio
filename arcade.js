@@ -1,3 +1,4 @@
+import { onThemeChange, tone } from './theme.js'
 import { $, all, beep, clamp } from './start.js'
 const game = $('#game'),
   ctx = game.getContext('2d'),
@@ -5,8 +6,14 @@ const game = $('#game'),
   panel = $('.dialog'),
   start = $('#play'),
   pause = $('#pause')
-const keys=new Set(),sky=ctx.createLinearGradient(0,0,0,270)
-sky.addColorStop(0,'#101925');sky.addColorStop(.67,'#224345');sky.addColorStop(1,'#c36a3a')
+const keys=new Set()
+let sky
+function paintSky(){
+ sky=ctx.createLinearGradient(0,0,0,270)
+sky.addColorStop(0,tone('#b8d8e5', '#101925'));sky.addColorStop(.67,tone('#e3f1f1', '#224345'));sky.addColorStop(1,tone('#ffe5ad', '#c36a3a'))
+}
+paintSky()
+onThemeChange(()=>{paintSky();draw()})
 const colors=['#f86f42','#ffa741','#ffdb7d','#89d9bc','#55aab0','#9e99d8']
 let running=false,last,frame,x,target,ball,points,lives,level,blocks,drops,sparks,wide,delay,trail
 function launch(){
@@ -28,20 +35,20 @@ function rect(x,y,w,h,c){
 function draw(){
  rect(0,0,320,270,sky)
  for(let i=1;i<85;i++)rect((i*157)%319,(i*i*37)%257,i%4?1:2,1,'#fff5cd92')
- for(let i=0;i<80;i++)rect(i*4,248+Math.sin(i*.32)*9+Math.cos(i*.8)*4,4,40,'#162a2c')
+ for(let i=0;i<80;i++)rect(i*4,248+Math.sin(i*.32)*9+Math.cos(i*.8)*4,4,40,tone('#87a5aa', '#162a2c'))
  for(const b of blocks){
-  rect(b.x,b.y,30,12,'#141c26')
+  rect(b.x,b.y,30,12,tone('#425262', '#141c26'))
   rect(b.x,b.y,30,10,b.c)
   rect(b.x+1,b.y,28,2,'#fff7')
   if(b.gold)rect(b.x+13,b.y+3,4,4,'#704120')
  }
  for(const d of drops){rect(d.x-6,d.y-4,12,8,'#ffb72b');rect(d.x-4,d.y-1,8,2,'#6c4718')}
  for(const p of sparks)rect(p.x,p.y,2,2,p.c)
- trail.forEach((p,i)=>rect(p.x-2,p.y-2,4,4,'rgba(255,238,163,'+i*.075+')'))
- rect(ball.x-3,ball.y-3,7,7,'#fffbe4')
+ trail.forEach((p,i)=>rect(p.x-2,p.y-2,4,4,tone('rgba(45,93,121,', 'rgba(255,238,163,')+i*.075+')'))
+ rect(ball.x-3,ball.y-3,7,7,tone('#1f3948', '#fffbe4'))
  const w=wide>0?94:60
  rect(x-w/2,233,w,8,'#18242a')
- rect(x-w/2,232,w,6,wide>0?'#ffc141':'#74e7d2')
+ rect(x-w/2,232,w,6,wide>0?'#ffc141':tone('#16606a', '#74e7d2'))
  rect(x-w/2+4,232,w-8,2,'#fffbeb')
  $('#points').textContent=String(points).padStart(4,'0')
  $('#timer').textContent='♥'.repeat(lives)+'   '+level+'/3'
@@ -124,7 +131,7 @@ new IntersectionObserver(
 ).observe(game)
 window.addEventListener('keydown', (e) => {
   if (!running) return
-  if (e.key === 'Escape' || e.code === 'Space') {
+  if (e.key === 'Escape' || (e.code === 'Space' && !e.target.closest('button'))) {
     e.preventDefault()
     stop()
   }

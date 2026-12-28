@@ -1,3 +1,4 @@
+import { onThemeChange, tone } from './theme.js'
 import { $, all, go, destination, reduced, clamp } from './start.js'
 import { chapters, data } from './content.js'
 import { sprite } from './sprites.js'
@@ -66,6 +67,14 @@ function mosaic(a,p){
     bits.fillRect(x+dx,y,1,1)
   }
 }
+const accents = {
+  light: ['#ae4814','#21654f','#175e80','#a93827','#855122'],
+  dark: ['#ffae43','#afd6bc','#8bc9dc','#ff9160','#e6c77c']
+}
+function setAccent() {
+  show.style.setProperty('--accent',tone(accents.light, accents.dark)[index])
+}
+onThemeChange(setAccent)
 let painted=-1
 export function scrub(y) {
   const progress=clamp((y-top-unit*.18)/(unit*4))*4
@@ -86,7 +95,7 @@ export function scrub(y) {
       nav[i].setAttribute('aria-pressed',String(i===index))
     })
     $('.pager output').textContent='0'+(index+1)+' / 05'
-    show.style.setProperty('--accent',['#ffae43','#afd6bc','#8bc9dc','#ff9160','#e6c77c'][index])
+    setAccent()
   }
   line.hidden=!split
   const active=slides[index]

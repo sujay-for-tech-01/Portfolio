@@ -8,6 +8,8 @@ I study electronics and communication engineering and spend much of my free time
 
 ## Take a tour
 
+After pressing **Start**, use the sun or moon on the taskbar to switch between light and dark. The portfolio starts in light mode and remembers your choice in this browser when storage is available.
+
 | Stop | Try it |
 | --- | --- |
 | Desk | Drag objects, close the curtains and pull the lamp chain. On a phone, use the arrows to explore both sides. **Reset desk** restores the layout. |

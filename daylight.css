@@ -1,0 +1,168 @@
+:where(html[data-theme="light"]) {
+  /* Daylight edition. Scope the palette after the desk. */
+  :is(#about,#work,#music,#arcade,#contact,#bar.grove,#startMenu,.window,.instant,.toolDemo,#miniPlayer.inside){
+   color-scheme:light;
+   --ivory:#f9f8f2;--chalk:#1c3540;--coal:var(--ivory);--panel:#fffefa;
+   --amber:#a54118;--golden:#ffb853;--muted:#475b60;--line:#9aa9a5;
+   --lift:0 3px #344951,0 9px 15px #384c5521;
+   --matrix:linear-gradient(90deg,#557e8e12 1px,transparent 1px),linear-gradient(#557e8e12 1px,transparent 1px);
+   color:var(--chalk)
+  }
+  :is(#about,#work,#music,#arcade,#contact,.window,.instant,#bar.grove) :focus-visible{
+   outline:3px solid #165584;outline-offset:3px
+  }
+  /* Bright sky, sunlit paper and enamel controls */
+  #about{background:#d1e9f0}
+  #about .valley:after{background:linear-gradient(transparent 78%,var(--ivory) 99%)}
+  #about .tape{background:#fffdf5f7;border-bottom-color:#5e7c875e}
+  .traceLine{background:#a3b3b4}
+  .traceLine:after{background:repeating-linear-gradient(90deg,#cb602c 0 3px,transparent 3px 7px)}
+  #cvActions button,.cvbar button,.snapshot a{
+   color:var(--chalk);border-color:#48626a;border-radius:3px;background:#fffef9
+  }
+  #cvActions button:last-child,#cvActions button:hover,.cvbar button:hover,.snapshot a:hover{
+   background:var(--golden);color:#172831;border-color:#8b5729
+  }
+  #about .me{
+   --edge:#3a545e;--outline:1.5px solid #3e5761;--round:5px;
+   --print:0 4px 0 #415a62,0 11px 25px #293e5026;
+   --paper:#fffef9;--fir:var(--chalk)
+  }
+  #about .me .bio{background:linear-gradient(110deg,#fffefb,#fff9ec);border-left:5px solid #e67938}
+  #about .bio p,#about .me .degree{color:#263f48}
+  #about .bio b,#about .passType{color:#9f4019}
+  #about .me .specs h3{background:#e7f1f1;border-color:#9eafb0}
+  #about .me .specs h3:before,#about .myName:after{background:#df6632}
+  #about .specs .school h3{background:#ffe6b3}
+  #about .specs .interests h3{background:#fee2d0}
+  #about .me .specs :is(.software,.interests) button+button{border-color:#cfdbda}
+  #about .degree svg,#about .interests svg{color:#a34118}
+  #about .degree .bulb{fill:#e7ebdc}
+  #about .degree:is([aria-pressed=true],:hover) .bulb{fill:#ffc852}
+  #about .me .degree:is([aria-pressed=true],:hover){background:#fff0ca}
+  #about .me .specs :is(.software,.interests) button:is(:hover,:focus-visible){color:var(--chalk);background:#ffedca;box-shadow:inset 4px 0 #e2823b}
+  #about .me .interests button:is(:hover,:focus-visible) svg{color:#933f20}
+  #about .me .worklink,#about .flipIcon{background:var(--golden);color:var(--chalk)}
+  #about .me :is(.reach,.worklink):hover{background:#ffe0a1;color:var(--chalk)}
+  #about #portrait{background:linear-gradient(145deg,#bce3f0,#f3f7ef 60%,#ffd590)}
+  #about .currentArt{filter:invert(1) hue-rotate(175deg) saturate(.72);mix-blend-mode:multiply;opacity:.76}
+  #about .passBack{color:var(--chalk);background:#fff7de;box-shadow:inset 0 0 0 .5cqw #f6bc64,var(--print)}
+  #about .serial{filter:brightness(.3)}
+  /* Work pages share a drafting grid with the tape shelf. */
+  #work .show,#music{background:radial-gradient(ellipse at center,#fff 0%,transparent 73%),var(--ivory)}
+  #work .show:before,#music:before{background-image:var(--matrix)}
+  #work .worknav{border-color:#afbcbb;background:#fffdf9}
+  #work .workhead h2,#work .pager,#music .selection h2,#arcade .gameintro h2{color:var(--chalk)}
+  #work .desc,#music #songNote,#arcade #instructions{color:#354b52;text-shadow:none}
+  #work .sprite{
+   background-color:#f4f7f4;
+   background-image:var(--tick),var(--tick),var(--tick),var(--tick),var(--tick),var(--tick),var(--tick),var(--tick),
+   linear-gradient(#43718d24 1px,transparent 1px),linear-gradient(90deg,#43718d24 1px,transparent 1px);
+   box-shadow:inset 0 0 0 1px #537e8a52,0 15px 36px #3663830b;
+  }
+  #work .sprite:before{border-color:#547c8855}
+  #work .sprite svg{filter:drop-shadow(0 .55vw #28454e24)}
+  #work .folderLink,#music #deskGo,#arcade #play{
+   background:var(--golden);color:#1f3037;box-shadow:var(--lift);border:1.5px solid #364c55;border-radius:4px
+  }
+  #work .folderLink:hover,#music #deskGo:hover,#arcade #play:hover{background:#ffd48a}
+  #work .pager button{background:#fffefb;box-shadow:0 3px #53666c;border-color:#53666c;color:var(--chalk)}
+  #work .pager button:is(:hover,:focus-visible){color:white}
+  #music{--signal:var(--amber);--black:var(--chalk)}
+  #music .listening:before{background:radial-gradient(ellipse 49% 46% at var(--origin),#ffd89285,transparent)}
+  #music .rackTabs button{opacity:1}
+  #music .rackTabs button:not([aria-pressed=true],:hover){color:#4c5e62}
+  #music .shade{background:radial-gradient(ellipse,#63442b7a,transparent 68%)}
+  #music #tapeError{color:#9c311b}
+  #music .transport{border-color:#84979a}
+  #music #level{accent-color:#b44c1f}
+  /* Arcade in the afternoon */
+  #arcade{background:var(--ivory)}
+  #arcade .nightCity{mask-image:linear-gradient(transparent,#000 25%)}
+  #arcade .console,#arcade .console:not(:has(.active,.studio:not([hidden]))){
+   background:linear-gradient(145deg,#fffdf6,#e6e2d5 88%,#fffdf8);
+   box-shadow:inset 0 3px 3px white,inset 0 -5px 4px #8e8c7e63,0 6px #9d9c8e,0 10px #535f60,0 28px 40px #48606938
+  }
+  #arcade .console .play{box-shadow:0 0 0 5px #3d545a,0 0 0 7px #fff}
+  #arcade .console :is(#result,.score,#pause){color:#1c3642;text-shadow:0 2px #fffefa}
+  #arcade .console .commands button{background:#fffdf6;color:#233944;border:1px solid #46565c;box-shadow:0 3px #46565c}
+  #arcade .console .commands button:last-child{background:var(--golden)}
+  .commuter i{background:linear-gradient(#647c83 13%,#f6e6c2 13% 65%,#df6b30 65% 83%,#425660 83%)}
+  .commuter i:before{background:repeating-linear-gradient(90deg,#3f5964 0 10%,transparent 10% 16%)}
+  /* Keep moving hands over white paper, like a halftone print. */
+  #contact{background:radial-gradient(ellipse at 50% 45%,#fff 16%,transparent 72%),linear-gradient(#f8f6ef,#f2eee3)}
+  #contact .reaching{filter:grayscale(1) invert(1) sepia(.26);mix-blend-mode:multiply;opacity:.78}
+  #contact .machine{filter:drop-shadow(0 17px 19px #57482933)}
+  #contact .machine .stationery{background:linear-gradient(100deg,#f4ebdb,#fffdf6 12% 88%,#f1e8d6);box-shadow:inset 0 -1cqw 2cqw #bdaa8738,0 0 0 1px #aba28b4f,0 -.5cqw 2.6cqw #71604324}
+  #contact .machine .keys,#contact .machine .sendRow{background:linear-gradient(90deg,#a9a37d,#c7c19b 6%,#d5cfac 90%,#a9a37d)}
+  #contact .machine .keys{box-shadow:inset 0 .6cqw .8cqw #756c4b80}
+  #contact .machine .keys button{background:radial-gradient(ellipse at 50% 80%,#f5eed1,#fffef3);border-color:#958965;color:#2c383c;box-shadow:0 .5cqw #918869,0 .72cqw .2cqw #584e3999}
+  #contact .machine .sendRow button:not(.deliver){background:linear-gradient(#fffef4,#e9e3c8);box-shadow:0 .48cqw #908769,0 .7cqw .26cqw #6a624990}
+  #contact .mailHelp{color:var(--chalk)}
+  #contact .copyNote:hover{color:var(--amber)}
+
+  /* Navigation and pop-up windows */
+  #bar.grove{background:#fffef8;color:var(--chalk);border-color:#71858c;box-shadow:0 -3px 16px #25374515}
+  #bar.grove .tabs button.current{background:var(--golden);color:var(--chalk)}
+  #bar.grove .tabs button:not(.current):hover{background:#deedf1}
+  #bar.grove .tabs svg,#bar.grove .tray svg{filter:drop-shadow(0 1px #6f786e)}
+  #miniPlayer.inside{color:#243d49}
+  #miniPlayer.inside .meter i{background:#b94725}
+  @media(max-width:1100px){#miniPlayer.inside{background:#fffefa;box-shadow:0 2px 8px #314b5733}}
+  #startMenu,.window,.toolDemo,.instant{
+   background:#faf8ee;color:var(--chalk);border:1.5px solid #3a5662;box-shadow:0 4px #425963,0 15px 40px #20344333
+  }
+  #startMenu strong,.window .titlebar,.demoTop,.toolDemo[data-tool=ps] .demoTop,.instant .cvbar{
+   background:#d7e9ed;color:#203f4c
+  }
+  .window .files{background:#fffefa;border:1px solid #bed0cf}
+  #startMenu button:hover,.window .filegrid button:hover{color:#15333e;background:#ffdda0}
+  .window .bevel,.toolDemo .demoActions button{background:#fff8e5;border:1px solid #57727c;color:#263b41;box-shadow:0 2px #57727c}
+  .instant.printing .snapshot{background:radial-gradient(ellipse at top,#fff,#ebe4cf)}
+  dialog:is(.window,.instant,.toolDemo,.jacket)::backdrop{background:#b7c2c665;backdrop-filter:blur(6px)}
+  #arcade #palette button[aria-pressed=true]{outline:2px solid #174a5d;outline-offset:2px}
+  #arcade .console .dialog{background:linear-gradient(#fff9ea00 9%,#fff9ea54 29%,#fffdf1ec 42% 68%,#fffdf122 86%)}
+  #bar.grove .tray button svg{filter:brightness(.54)}
+  #bar.grove .sound[aria-pressed=false]{opacity:.75}
+  #bar.grove .tabs button:focus-visible{outline-offset:-3px}
+  #work .folderLink:active,#music #deskGo:active,#arcade #play:active{translate:0 2px;box-shadow:0 1px #344951}
+  @media(max-width:360px){#contact .mailHelp{justify-content:flex-start;padding-left:4vw;gap:.6em}}
+}
+
+/* Taskbar controls stay within reach beside the speaker. */
+#bar.grove .tray #themeToggle {
+  padding: 0 9px;
+  min-width: 88px;
+  height: 100%;
+  border-radius: 3px;
+  gap: 7px;
+  font-size: 20px;
+  transition: background-color .18s;
+}
+#bar.grove .tray #themeToggle svg { width: 20px; height: 20px; filter: none }
+#themeToggle[aria-checked=false] .moon, #themeToggle[aria-checked=true] .sun { display: none }
+#bar.grove .tray #themeToggle:hover { background: #819fa52e }
+#bar.grove .tray button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px }
+#bar.grove .tray .sound { min-width: 36px }
+@media (prefers-reduced-motion: no-preference) {
+  #themeToggle svg { transition: transform .22s ease-out }
+  #themeToggle:active svg { transform: rotate(-36deg) scale(.8) }
+}
+@media (min-width: 1201px) {
+  #miniPlayer.inside { right: 245px }
+  .inside .tape-label span { max-width: min(220px, 100vw - 1020px) }
+}
+@media (max-width: 1200px) {
+  #miniPlayer.inside { bottom: 52px; left: 8px; right: auto; background:#171426ed; color:#ffc95d; height:34px; padding:0; border-radius:5px }
+  html[data-theme=light] #miniPlayer.inside { background:#fffefa; color:#243d49; box-shadow:0 2px 8px #314b5733 }
+}
+@media (max-width: 940px) {
+  #bar.grove .tray #themeToggle { min-width: 38px; padding: 0 6px }
+  #themeToggle span { display: none }
+}
+@media (max-width: 810px) {
+  #bar.grove .clock { display:none }
+}
+@media (max-width: 425px) {
+  #bar.grove .tabs button { font-size: clamp(13px, 4vw, 17px); padding-inline: 1px }
+}
