@@ -24,8 +24,8 @@ I study electronics and communication engineering and spend much of my free time
 Use Node.js 22.12 or later and npm. The 3D models, audio, fonts and fallback renders are included. You can run the website without Blender or a database.
 
 ```sh
-git clone https://github.com/sujay-for-tech-01/portfolio.git
-cd portfolio
+git clone https://github.com/sujay-for-tech-01/Portfolio.git
+cd Portfolio
 npm ci
 npm run dev
 ```
