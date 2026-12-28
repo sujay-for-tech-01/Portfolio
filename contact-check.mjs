@@ -2,45 +2,55 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 import {serveBuild} from './build-test.mjs'
 
-// Test submission without sending test data to an external service.
+// Intercept both handoffs so the test never opens a mailbox or sends email.
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:['--disable-webgl']})
 try{
  const p=await browser.newPage({viewport:{width:390,height:844}})
- const errors=[],requests=[]
+ const errors=[],posts=[]
  p.on('pageerror',e=>errors.push(e.message))
- await serveBuild(p)
- await p.waitForSelector('.powered')
- await p.route('https://formsubmit.co/**',async route=>{
-  const r=route.request()
-  requests.push({url:r.url(),body:Object.fromEntries(new URLSearchParams(r.postData()))})
-  if(requests.length===2)return route.abort()
-  const json=requests.length===1?{success:'false',message:'This form needs Activation.'}:{success:'true'}
-  await route.fulfill({json,headers:{'Access-Control-Allow-Origin':'*'}})
+ p.on('request',r=>{if(r.method()==='POST')posts.push(r.url())})
+ await p.addInitScript(()=>{
+  window.drafts=[]
+  window.open=url=>window.drafts.push(url)
+  document.addEventListener('click',e=>{
+   const link=e.target.closest('a[href^="mailto:"]')
+   if(link){e.preventDefault();window.drafts.push(link.href)}
+  })
+  Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>{window.copied=value}}})
  })
+ await serveBuild(p)
+ await p.waitForSelector('.powered',{timeout:60000})
  await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
- const sender=p.getByLabel('Your email'),message=p.getByLabel('Message',{exact:true})
- const button=p.locator('.machine .deliver'),status=p.locator('.machine .status')
- const note='Hello Sujay,\nবাংলা & + = ?'
- await sender.fill('test+mail@example.org')
+ const message=p.getByLabel('Message',{exact:true})
+ const gmail=p.getByRole('button',{name:'Open in Gmail'})
+ const mail=p.getByRole('button',{name:'Open in mail app'})
+ const subject='বাংলা & Hello + #1?'
+ const note='Hi Sujay,\nThis is a test. বাংলা &bcc=example + = % # 👋'
  await message.fill('   ')
- await button.click()
- assert.equal(requests.length,0)
+ await gmail.click()
+ assert.deepEqual(await p.evaluate(()=>window.drafts),[])
+ await p.getByLabel('Subject',{exact:true}).fill(subject)
  await message.fill(note)
- await p.evaluate(()=>{const form=document.querySelector('.machine');form.requestSubmit();form.requestSubmit()})
- await p.waitForFunction(()=>document.querySelector('.machine .status').textContent.includes('pending'))
- assert.equal(requests.length,1)
+ await gmail.click()
+ await mail.click()
+ const drafts=await p.evaluate(()=>window.drafts)
+ assert.equal(drafts.length,2)
+ const [web,app]=drafts.map(x=>new URL(x))
+ assert.equal(web.origin,'https://mail.google.com')
+ assert.equal(web.searchParams.get('view'),'cm')
+ assert.equal(web.searchParams.get('to'),'sujaypaul.builds@gmail.com')
+ assert.equal(app.protocol,'mailto:')
+ assert.equal(app.pathname,web.searchParams.get('to'))
+ assert.equal(web.searchParams.get('su'),subject)
+ assert.equal(app.searchParams.get('subject'),subject)
+ for(const url of [web,app]){
+  assert.equal(url.searchParams.get('body'),note.replaceAll('\n','\r\n'))
+  assert.equal(url.searchParams.has('bcc'),false)
+ }
  assert.equal(await message.inputValue(),note)
- assert.equal(requests[0].url,'https://formsubmit.co/ajax/sujaypaul.builds@gmail.com')
- assert.equal(requests[0].body.email,'test+mail@example.org')
- assert.equal(requests[0].body.message,note)
- await button.click()
- await p.waitForFunction(()=>document.querySelector('.machine .status').textContent.includes('unconfirmed'))
- assert.equal(await message.inputValue(),note)
- await button.click()
- await p.waitForFunction(()=>document.querySelector('.machine .status').textContent.includes('Message sent'))
- assert.equal(await message.inputValue(),'')
- assert.equal(await sender.inputValue(),'')
- assert.equal(requests.length,3)
+ await p.getByRole('button',{name:'Copy text'}).click()
+ assert.equal(await p.evaluate(()=>window.copied),note)
+ assert.deepEqual(posts,[])
  assert.deepEqual(errors,[])
- console.log(await status.innerText(),'Verified validation, single submission, encoding, activation, network failure and success.')
+ console.log('Verified Gmail, mailto, encoding, copy, validation and draft retention without sending.')
 }finally{await browser.close()}

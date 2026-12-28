@@ -14,7 +14,9 @@ try{
   await p.setViewportSize({width,height})
   await field.fill('')
   await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
-  await delay(850)
+  // Wait for the contact entrance to finish before measuring the paper feed.
+  await p.waitForSelector('.tabs [data-go=contact].current',{state:'attached'})
+  await delay()
   const empty=await pos()
   const shot=label=>p.screenshot({path:'/tmp/paper'+width+label+'.jpg',quality:95})
   await shot('empty')

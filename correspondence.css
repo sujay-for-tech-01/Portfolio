@@ -53,10 +53,10 @@
  content:'';position:absolute;inset:100% 0 auto;height:9cqw;pointer-events:none;
  background:linear-gradient(#ede5d5,#d7cfbf 28%,#746f68 73%,#302d2d);
 }
-#contact .destination,#contact .from{padding:1cqw 0;font-size:clamp(14px,2.3cqw,18px);line-height:1.45;color:#000}
+#contact .destination,#contact .subject{padding:1cqw 0;font-size:clamp(14px,2.3cqw,18px);line-height:1.45;color:#000}
 #contact .destination span{width:3.9em}
 #contact .machine .address{font-size:clamp(13px,3.1cqw,23px);letter-spacing:-.03em}
-#contact .from input{margin-left:1.6em;font-size:clamp(16px,2.45cqw,19px);color:#000}
+#contact .subject input{margin-left:1.6em;font-size:clamp(16px,2.45cqw,19px);color:#000}
 #contact .machine textarea,#contact .mirror{font-size:clamp(16px,2.6cqw,21px);line-height:1.5;scrollbar-width:none}
 #contact .notearea{margin:2.2cqw 0 0;position:relative;overflow:clip}
 @media(prefers-reduced-motion:no-preference){#contact .notearea{transition:height .22s cubic-bezier(.2,.65,.2,1)}}
@@ -97,9 +97,9 @@
  #contact .machine{--size:98vw;--inset:9%}
  .reaching{top:4%;height:37%}
  .stationery{--pad:3cqw;padding-top:6cqw}
- #contact .destination,#contact .from{padding-block:8px}
+ #contact .destination,#contact .subject{padding-block:8px}
  #contact .destination span{width:3em}
- #contact .from input{margin-left:.57em}
+ #contact .subject input{margin-left:.57em}
  #contact .machine .address{font-size:4.08cqw}
  #contact .notearea{margin-top:19px}
  #contact .track{left:-5%;right:-5%}
@@ -139,12 +139,12 @@
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='244' height='244'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.46 .77' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='2.7' intercept='-.98'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23p)' d='M0 0h244v244H0z'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,#5436210d 0 1px,transparent 1px 4px);
 }
 #contact .stationery:after{background:linear-gradient(#ded1b9,#c4b9aa 28%,#777067 63%,#292722)}
-#contact .machine .address,#contact .machine textarea,#contact .from input,#contact .mirror{
+#contact .machine .address,#contact .machine textarea,#contact .subject input,#contact .mirror{
  color:#15130f;letter-spacing:-.025em;text-shadow:none;-webkit-text-stroke:.14px;
 }
 #contact .machine .address{font-size:clamp(16px,2.68cqw,24px)}
 #contact .machine textarea,#contact .mirror{font-size:clamp(16px,2.42cqw,22px);line-height:1.45;letter-spacing:0}
-#contact .from input:focus{box-shadow:none}
+#contact .subject input:focus{box-shadow:none}
 #contact .machine .keys{padding:1.2cqw 2cqw 1cqw;gap:1.8cqw;background:repeating-linear-gradient(90deg,#111113,#282724 4%,#101011 8%);box-shadow:inset 0 1cqw 1.35cqw #030204}
 #contact .keys button{
  font:400 2.6cqw/1 var(--ribbon);color:#fbf1ce;
@@ -165,11 +165,16 @@
  #contact .machine{--size:min(94vw,620px)}
 }
 
-#contact .machine .status{
- margin-top:11px;font-size:clamp(13px,1.5vw,16px);line-height:1.1;
+#contact .machine .sendRow button{width:auto;flex:1;white-space:nowrap;min-height:42px}
+#contact .machine .sendRow .back{flex:.75}
+#contact .machine .subject input{margin-left:.85em}
+#contact .mailHelp{
+ position:absolute;top:100%;width:100%;display:flex;justify-content:center;
+ align-items:center;gap:1em;color:#fff1cc;font:400 clamp(12px,3.3cqw,16px)/1.15 var(--ribbon);
 }
-#contact .machine .status:empty{display:block}
-#contact .machine .status:empty:after{content:'Delivery via FormSubmit';opacity:.72}
-#contact .machine .sendRow .deliver:disabled{opacity:.84;cursor:wait;translate:0 .45cqw}
-#contact .machine[aria-busy] .keys{pointer-events:none}
-@media (min-width:641px){#contact{padding-bottom:max(96px,10svh)}}
+#contact .copyNote{
+ padding:0;border:0;background:transparent;color:inherit;min-height:44px;
+ font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer
+}
+#contact .copyNote:hover{color:#ffbd84}
+@media (min-width:641px){#contact{padding-bottom:max(100px,10svh)}}

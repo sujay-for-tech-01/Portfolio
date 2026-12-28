@@ -34,16 +34,16 @@
 .machine{width:min(870px,86vw);font:18px 'Courier New',monospace;text-align:left}
 .destination{border-bottom:1px solid #bab7af;padding-bottom:23px}
 .machine .address{max-width:none;font:600 clamp(17px,4.5vw,49px)/1.1 var(--copy);letter-spacing:-.045em;color:#252620;text-decoration:none;margin:0}
-.from,.sendRow{display:flex;align-items:center;gap:22px}
-.from{padding:18px 0;color:#67635c;font-size:16px}
-.from input{flex:1;min-width:0;border:0;background:transparent;color:#272622;padding:6px}
-.from input:focus{outline:none;box-shadow:0 1px #c39747}
+.subject,.sendRow{display:flex;align-items:center;gap:22px}
+.subject{padding:18px 0;color:#67635c;font-size:16px}
+.subject input{flex:1;min-width:0;border:0;background:transparent;color:#272622;padding:6px}
+.subject input:focus{outline:none;box-shadow:0 1px #c39747}
 .machine .notearea{isolation:isolate;overflow:visible}
 .machine textarea,.mirror{position:relative;display:block;background:none;border:0;padding:0;text-align:left;width:100%;font:clamp(16px,1.55vw,22px)/1.55 'Courier New',monospace;white-space:pre-wrap;overflow-wrap:break-word;resize:none;height:clamp(190px,40svh,520px);padding-bottom:5px}
 .machine textarea:focus{outline:none}
 .mirror{position:absolute;top:0;visibility:hidden;pointer-events:none;height:auto;padding:0}
 #contact:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65 .92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23p)' d='M0 0h190v190H0z'/%3E%3C/svg%3E")}
-.machine textarea::placeholder,.from input::placeholder{color:#605f58;opacity:1}
+.machine textarea::placeholder,.subject input::placeholder{color:#605f58;opacity:1}
 @media(max-width:460px){.machine .deliver{gap:9px;padding:12px;font-size:16px}}
 .track{height:4px;background:linear-gradient(#58574f,#181813);position:relative;box-shadow:0 4px 7px #483d2922;margin-inline:-4vw}
 .track i{position:absolute;margin-left:4vw;top:-6px;width:35px;height:16px;translate:-50%;border:1px solid #5b5349;border-radius:4px;background:linear-gradient(#776e62,#fffbed 33%,#998e76 80%);transition:left .11s;box-shadow:0 5px 9px #4a372433}
@@ -125,7 +125,7 @@
 .machine:before{content:'';position:absolute;pointer-events:none;inset:0;z-index:-1;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='167' height='167'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.64 .91' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23p)' d='M0 0h167v167H0z'/%3E%3C/svg%3E")}
 .machine:after{content:'';position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(115deg,#a54b2d 0 18px,transparent 18px 30px,#295454 30px 48px,transparent 48px 60px);opacity:.84}
 .machine .destination{border-color:#60492159}
-#contact .from input:is(:autofill,:-webkit-autofill){transition:background-color 99999s 0s;-webkit-text-fill-color:#000;caret-color:#252620;background-clip:text}
+#contact .subject input:is(:autofill,:-webkit-autofill){transition:background-color 99999s 0s;-webkit-text-fill-color:#000;caret-color:#252620;background-clip:text}
 .machine .track{margin-inline:max(-3vw,-36px)}
 .machine .track i{margin-left:min(3vw,36px)}
 #contact .machine textarea{height:clamp(175px,34svh,460px)}
@@ -136,7 +136,7 @@
 @media(max-width:720px){
  #contact .machine .address{font-size:min(5.65vw,37px)}
  .machine .destination{padding-bottom:14px}
- .machine .from{gap:10px;padding:12px 0}
+ .machine .subject{gap:10px;padding:12px 0}
  #contact .machine{padding-inline:4vw}
  .machine .sendRow{gap:6px}
  #contact .machine .back{font-size:16px}
@@ -187,14 +187,14 @@
  padding:clamp(32px,5svh,60px) clamp(20px,5vw,62px) 25px;
  background:linear-gradient(93deg,#72532a09,transparent 19%,#fff7d614 50%,transparent 85%,#6546190e),radial-gradient(ellipse at 44% 37%,#faf8ef,#e8e4d8)
 }
-#contact .destination,#contact .from{display:flex;align-items:baseline;gap:0;margin:0;padding:14px 0;border-bottom:1px solid #76664759;font:400 18px/1.4 var(--ribbon);color:#000}
+#contact .destination,#contact .subject{display:flex;align-items:baseline;gap:0;margin:0;padding:14px 0;border-bottom:1px solid #76664759;font:400 18px/1.4 var(--ribbon);color:#000}
 #contact .destination span{flex:none;width:4.1em}
-#contact .machine .address,#contact .from input{font:400 clamp(17px,2.15vw,29px)/1.22 var(--ribbon);letter-spacing:-.035em;color:#000;text-shadow:.25px .2px .35px #0006;padding:0}
-#contact .from input{font-size:19px;margin-left:2.02em;letter-spacing:0;min-width:0}
+#contact .machine .address,#contact .subject input{font:400 clamp(17px,2.15vw,29px)/1.22 var(--ribbon);letter-spacing:-.035em;color:#000;text-shadow:.25px .2px .35px #0006;padding:0}
+#contact .subject input{font-size:19px;margin-left:2.02em;letter-spacing:0;min-width:0}
 #contact .machine textarea,#contact .mirror{font:400 clamp(18px,1.6vw,22px)/1.62 var(--ribbon);letter-spacing:.013em;color:#000;caret-color:#000}
 #contact .machine textarea{opacity:1;text-shadow:.25px .2px .35px #0006;scrollbar-width:thin}
 #contact .notearea{margin:14px 0 0}
-#contact .machine textarea::placeholder,#contact .from input::placeholder{opacity:.75;color:#000}
+#contact .machine textarea::placeholder,#contact .subject input::placeholder{opacity:.75;color:#000}
 #contact .machine .sendRow{margin-top:32px}
 #contact .machine .back,#contact .machine .deliver,#contact .machine .status{font:400 17px/1.2 var(--ribbon)}
 #contact .machine:after{display:none}
@@ -208,10 +208,10 @@
 #contact .machine .deliver span{font-family:monospace}
 @media(max-width:640px){
  #contact .machine{padding-inline:5vw}
- #contact .destination,#contact .from{font-size:16px;padding:12px 0}
+ #contact .destination,#contact .subject{font-size:16px;padding:12px 0}
  #contact .destination span{width:3.2em}
  #contact .machine .address{font-size:clamp(13px,4.3vw,21px)}
- #contact .from input{margin-left:1.1em;font-size:16px}
+ #contact .subject input{margin-left:1.1em;font-size:16px}
  #contact .machine .back{font-size:14px}
  #contact .machine .deliver{font-size:16px;padding:12px 10px 9px;gap:6px}
  #contact .machine .sendRow{margin-top:38px}

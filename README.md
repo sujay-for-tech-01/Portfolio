@@ -15,7 +15,7 @@ I study electronics and communication engineering and spend much of my free time
 | Work | Open the folders for electronics, drawing, design, crochet and embroidery. Swipe through the collection or use the arrow keys. |
 | Music | Pick an original tape or pair a Classics cassette with a local audio file. Playback continues as you browse. |
 | Arcade | Play Orbit Break, catch Pip or draw a sprite in Pixel Studio and save a PNG. |
-| Contact | Type a letter and watch the paper rise. **Send** submits your message directly to Sujay via FormSubmit. |
+| Contact | Type a letter and watch the paper rise. Choose **Gmail** or **Mail app** to open your draft, then press **Send** in your own account. |
 
 ![The vintage typewriter, metal carriage and animated hands](docs/typewriter.jpg)
 
@@ -69,4 +69,4 @@ The collision test simulates 1,500 drag paths. Browser checks cover moving the m
 
 ## Media and privacy
 
-The CV is a public download. Personal artwork, photos, videos and audio retain their respective owners’ rights. Font and Three.js notices live in [public/licenses](public/licenses/). The Classics labels do not include commercial recordings. Audio selected from a visitor’s device stays local. The contact form sends the visitor’s email and message to [FormSubmit](https://formsubmit.co/documentation). The visitor's address becomes Reply-To. FormSubmit sends the notification and retains submissions for 30 days. A new recipient or site domain may require a one-time **Activate Form** confirmation. Test delivery before sharing a new deployment. No email credentials are stored in this project.
+The CV is a public download. Personal artwork, photos, videos and audio retain their respective owners’ rights. Font and Three.js notices live in [public/licenses](public/licenses/). The Classics labels do not include commercial recordings. Audio selected from a visitor’s device stays local. The typewriter opens a draft in the visitor’s mail app or Gmail. The visitor chooses the sending account and confirms delivery there. The subject and message travel in the compose URL, which may appear in browser history. **Copy text** is available for long drafts or devices without a default mail app. No mail credentials or form service are required.
