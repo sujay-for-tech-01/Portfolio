@@ -153,7 +153,7 @@
 
 /* First light */
 #loadingTape{background:radial-gradient(ellipse at center,#264536,#0c1e19);color:#ebffb2;font:26px var(--pixel);letter-spacing:.09em}
-#loadingTape:after{content:'';width:104px;height:34px;grid-row:1;justify-self:center;margin-bottom:15px;background:#cff580;clip-path:polygon(0 100%,0 70%,7% 70%,7% 46%,14% 46%,14% 23%,24% 23%,24% 8%,42% 8%,42% 23%,50% 23%,50% 45%,56% 45%,56% 31%,63% 31%,63% 15%,78% 15%,78% 30%,90% 30%,90% 59%,96% 59%,96% 76%,100% 76%,100% 100%);animation:floatPeak 2s ease infinite}
+#loadingTape svg{width:110px;grid-row:1;justify-self:center;margin-bottom:15px;animation:floatPeak 3s ease-in-out infinite}
 @keyframes floatPeak{50%{transform:translateY(-6%)}}
 .stage.powered .world{animation:takeSeat 2s cubic-bezier(.22,.72,.28,1)}
 @keyframes takeSeat{from{scale:1.16;translate:0 3%}to{scale:1;translate:0 0}}
@@ -207,6 +207,6 @@
 .world .glass .boot .enter{gap:2.24cqw}
 .desc p,.files figure p,.say p,.gameintro p,.write textarea,.write input,.write select{font-family:var(--copy)}
 @media(prefers-reduced-motion:reduce){
- .stage *,.stage *:before,.stage *:after,#loadingTape:after,.toolDemo[open]{animation:none!important;transition:none!important}
+ .stage *,.stage *:before,.stage *:after,#loadingTape svg,.toolDemo[open]{animation:none!important;transition:none!important}
  .powered .world:before,.air,.brew{display:none}
 }

@@ -390,6 +390,27 @@ canvas.onpointerleave=()=>{tooltip.hidden=true;dawn.clear()}
 // A tap lifts a jacket into view. Pointer drags still move the physical volume.
 const authors=['Frank Herbert','George Orwell','J.R.R. Tolkien','Carl Sagan','Mary Shelley','Stephen King','Andy Weir','Bram Stoker','Héctor García & Francesc Miralles']
 const jackets=['#153e49','#932f21','#844614','#1a4445','#52422a','#201c2b','#a34524','#62162b','#215a58']
+// Original, spoiler-light notes. Order follows the physical shelf.
+const notes=[
+ ['Water is money on Arrakis. A suit catches the moisture of a breath, and a gift of tears costs something real. Then a family arrives to govern this desert, bringing habits formed on a planet of rain.',
+ 'Try following a single drop of water through the story. Who collects it, who guards it, and who can afford to waste it? The answers draw a second map of power beneath the one made by armies.'],
+ ['Winston Smith spends his working hours correcting old newspapers so that yesterday always agrees with today. At home he opens a blank diary. For once, the words he puts on paper are meant to stay there.',
+ 'A tiny glass paperweight holds a piece of coral. It has no practical use, which is part of its appeal. What would you keep on your desk if every object had to justify its existence?'],
+ ['Bilbo Baggins likes a full pantry and a predictable afternoon. A wizard and thirteen unexpected guests put both at risk. Before long he has traded a comfortable chair for a job he has never tried, on a road he hardly knows.',
+ 'Notice how often good manners, a clever question or a quiet step do the work of a sword. Bilbo takes more of home with him than he realizes. Which of his ordinary habits makes him a good adventurer?'],
+ ['Carl Sagan shrinks the history of the universe into one calendar year. Whole civilizations fit into the final moments of December. Suddenly a date on a kitchen wall becomes a tool for thinking about deep time.',
+ 'Looking farther into space means seeing older light. A clear night offers thousands of views of the past at once. Imagine labeling the stars by when their light left, instead of by name.'],
+ ['A sailor trapped in Arctic ice rescues a stranger. The stranger is Victor Frankenstein, a scientist who found a way to give life to a body and then walked away from it.',
+ 'The voices nest like letters inside envelopes. Each speaker wants the next listener to understand him. When the creature finally speaks for himself, which parts of Victor’s account feel different?'],
+ ['The Overlook Hotel closes for winter. Its caretaker brings his family up the mountain, hoping the quiet will give him time to write. Snow soon turns a long drive back to town into an impossible one.',
+ 'An empty hotel is full of things designed for crowds. Picture a ballroom with three people in it. How does a space built for company make loneliness feel larger?'],
+ ['A storm leaves astronaut Mark Watney stranded on Mars. His first problem is a calendar problem. The food will run out long before help can arrive. So a botanist gets to work on a very unlikely farm.',
+ 'Make a list of everything a potato needs to grow. On Earth much of that list comes free. On Mars each item becomes a small engineering project, and a mistake in one can undo the others.'],
+ ['A young solicitor travels to a castle to help a client buy property in England. The trains and timetables in his journal give way to locked doors, odd hours and a host who never seems to eat.',
+ 'Letters, diaries and recorded observations piece the mystery together. Each person holds only a fragment. At what point do you know more than any one of them?'],
+ ['In a village in Okinawa, the authors ask older residents what gives their days purpose. Their answers often involve a garden, a familiar group of friends or a craft practiced for decades.',
+ 'Think of something you would happily do tomorrow even if nobody saw the result. What small part of it could fit into ten minutes today?']
+]
 function inspectBook(i){
  const d=document.createElement('dialog')
  d.className='jacket'
@@ -400,7 +421,36 @@ function inspectBook(i){
  ${Array.from({length:12},(_,n)=>'<ellipse cx="100" cy="82" rx="'+(69-n*1.3)+'" ry="'+(15+i*3)+'" transform="rotate('+(15*n+i*8)+' 100 82)"/>').join('')}
  <circle cx="100" cy="82" r="9" fill="currentColor"/></svg><span>${authors[i]}</span>`
  document.body.append(d)
- d.onclick=e=>{if(e.target===d||e.target.closest('button'))d.close()}
+ const cover=d.innerHTML
+ let page=0
+ function turn(next){
+   page=next
+   d.classList.toggle('reading',page>0)
+   d.innerHTML=page ? `<button aria-label="Close book">×</button>
+    <article><small>READING NOTES · 0${page} / 02</small><h2>${books[i]}</h2>
+    <p>${notes[i][page-1]}</p></article>
+    <footer><button data-page="${page-1}">${page===1?'Cover':'← Back'}</button>
+    <button data-page="${page===1?2:0}">${page===1?'Next →':'Cover'}</button></footer>`
+    : cover+'<button class="readNotes" data-page="1">Read notes →</button>'
+   d.scrollTop=0
+   d.querySelector('[data-page="2"],.readNotes,footer button:last-child')?.focus()
+ }
+ d.onclick=e=>{
+   const button=e.target.closest('button')
+   if(button?.hasAttribute('data-page')) turn(Number(button.dataset.page))
+   else if(button) d.close()
+   else if(!page && d.contains(e.target) && e.target!==d) turn(1)
+   else if(e.target===d){
+     const r=d.getBoundingClientRect()
+     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
+     else if(!page)turn(1)
+   }
+ }
+ d.onkeydown=e=>{
+   if(e.key==='ArrowRight' && page<2)turn(page+1)
+   if(e.key==='ArrowLeft' && page)turn(page-1)
+ }
+ turn(0)
  d.onclose=()=>d.remove()
  d.showModal()
 }

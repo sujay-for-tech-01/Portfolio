@@ -1307,3 +1307,35 @@ body:has(#pipMenu.winner)::before {
 @keyframes victory {
   from { transform: scale(.62) rotate(-6deg); opacity:0; }
 }
+
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.jacket[open] button[data-page]{position:static;width:auto;height:auto;min-height:40px;padding:6px 14px;font:20px var(--pixel);color:#fff1c7;border:1px solid currentColor;border-radius:4px}
+.jacket[open] button[data-page]:hover{filter:brightness(1.22)}
+.jacket[open] .readNotes{margin-top:5%}
+.jacket[open] svg{width:66%;margin:5% auto}
+.jacket.reading[open]{background:linear-gradient(90deg,#d0b894,#fff6dc 8%,#fff9e9);color:#30251d;width:min(90vw,420px);height:auto;max-height:88svh;padding:44px 8px 22px;justify-content:flex-start;text-align:left;overflow:auto;overscroll-behavior:contain}
+.jacket.reading:before{display:none}
+.jacket.reading>button{color:#fff1c7}
+.jacket.reading article,.jacket.reading footer{width:84%;flex:none}
+.jacket.reading small{font:17px var(--pixel);letter-spacing:.08em;color:var(--cloth)}
+.jacket.reading h2{font:bold clamp(26px,10cqw,40px)/1.05 Georgia,serif;color:var(--cloth);margin:12px 0 18px}
+.jacket.reading p{font:clamp(17px,5cqw,21px)/1.52 Georgia,serif;margin:0 0 20px}
+.jacket.reading footer{display:flex;justify-content:space-between;margin-top:auto}
+@media(prefers-reduced-motion:no-preference){
+ .jacket.reading article{animation:leafIn .32s ease-out;transform-origin:left}
+ @keyframes leafIn{from{opacity:.2;transform:perspective(600px) rotateY(-22deg)}}
+}
+
+.sky-pass{
+ position:fixed;inset:0;pointer-events:none;z-index:2147483646;
+ view-transition-name:horizon;
+ background:radial-gradient(ellipse 38% 17% at 68% 50%,#fff8b9cc,transparent),
+ linear-gradient(transparent 34%,#ff946044 46%,#ffbc61bf 49%,#fff9c8 50%,#ffd97599 51%,transparent 61%);
+}
+[data-theme=dark] .sky-pass{
+ background:radial-gradient(ellipse 36% 16% at 68% 50%,#9da6ff99,transparent),
+ linear-gradient(transparent 39%,#493e9566 46%,#8177dfbd 49%,#d1deff 50%,#c9a6ff88 51%,transparent 65%);
+}
+.sky-pass svg{position:absolute;width:clamp(235px,34vw,490px);height:auto;left:68%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 12px #fff8be88)}
+::view-transition-group(horizon){z-index:5}
+::view-transition-new(horizon){animation:none}
